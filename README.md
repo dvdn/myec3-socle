@@ -1,7 +1,7 @@
 # Projet MyEC3
 
-## Somaire
-* [Installation environnement développment en local](#installation-environnement-développement-en-local)
+## Sommaire
+* [Installation environnement développement en local](#installation-environnement-développement-en-local)
   * [Pré-requis](#pré-requis)
   * [Outils](#outils)
   * [Configuration](#configuration)
@@ -20,18 +20,17 @@
 
 ### Pré-requis
 
-* Installer JDK 1.8
-* Installer [Tomcat 9.0.30](https://archive.apache.org/dist/tomcat/tomcat-9/v9.0.30/bin/apache-tomcat-9.0.30.zip) (extraire l'archive dans un répertoire)
-* Installer [Maven 3.6](https://archive.apache.org/dist/maven/maven-3/3.6.0/binaries/apache-maven-3.6.0-bin.zip) (extraire l'archive dans un répertoire)
+* JDK 1.8
+* [Tomcat 9.0.30](https://archive.apache.org/dist/tomcat/tomcat-9/v9.0.30/bin/apache-tomcat-9.0.30.zip) (extraire l'archive dans un répertoire)
+* [Maven 3.6](https://archive.apache.org/dist/maven/maven-3/3.6.0/binaries/apache-maven-3.6.0-bin.zip) (extraire l'archive dans un répertoire)
 
-⚠ Le projet doit absolument utiliser un jdk 8 et pas uniquement être configuré en java 1.8.  
-⚠ Il est important également de respecter la version de Maven : à partir de la version 3.8.1, Maven impose que la
-connexion aux repos utilise https, or le Nexus du SIB est accessible en http seulement.
+⚠ Le projet doit utiliser un jdk 8 et pas uniquement être configuré en java 1.8.  
+⚠ Il est important également de respecter la version de Maven : à partir de la version 3.8.1, Maven impose que la connexion aux repos utilise https, or le Nexus du SIB est accessible en http seulement.
 
 ### Outils
 
-Il est conseiller d'utiliser la version Ultimate d'IntelliJ pour réaliser le déploiement des modules directement dans Tomcat.  
-Sinon, le déploiement devra se faire manuellement (possibilité d'automatiser via un script) dans Tomcat.
+Il est conseillé d'utiliser la version Ultimate d'IntelliJ pour réaliser le déploiement des modules directement dans Tomcat.  
+Sinon le déploiement devra se faire manuellement (possibilité d'automatiser via un script) dans Tomcat.
 
 ### Configuration
 
@@ -50,7 +49,7 @@ Pour permettre l'utilisation de Maven en ligne de commande :
 Dans les "settings", sous **Build, execution, deployment** > **Build tools** > **Maven**, pour le champ "Maven home path", parcourir
 et sélectionner le dossier d'installation de Maven.
 
-Créer un fichier settings.xml pour la configuration proxy du SIB.
+Créer un fichier `settings.xml` pour la configuration proxy du SIB.
 
 #### Préparation de Tomcat pour le déploiement
 
@@ -61,7 +60,7 @@ Créer un fichier settings.xml pour la configuration proxy du SIB.
 
 1. Dans le dossier `myec3-socle-synchro-module/myec3-socle-synchro/src/main/config/local/db/local`,
   créer un fichier `db.properties` en recopiant le contenu de `db.properties.template`
-2. Editer le fichier pour renseigner l'adresse de la BDD (à récupérer depuis [Teampass] dans Supports_Megalis / Integ / connexion bdd (service mariadb))
+2. Éditer le fichier pour renseigner l'adresse de la BDD (à récupérer depuis [Teampass] dans Supports_Megalis / Integ / connexion bdd (service mariadb))
   ```
   bdd.host=10.241.0.73 #adresse de l'intégration
   bdd.port=60006
@@ -73,7 +72,7 @@ Créer un fichier settings.xml pour la configuration proxy du SIB.
   bdd.keycloak.schema=keycloak
   ```
 
-:warning: **Attention** : le mot de passe est surchargé par le fichier pwd.properties.
+:warning: **Attention** : le mot de passe est surchargé par le fichier `pwd.properties`.
 
 3. Réitérer l'opération dans le dossier `myec3-socle-webapp-module/myec3-scole-webapp/src/main/config/local/db/local`
 
@@ -157,20 +156,20 @@ Pour traiter un ticket JIRA, suivre le process suivant :
   git pull
   ```  
 * Tirer une branche avec le nom feature/MEGALIS-[ID-JIRA]-description
-* Mettre le ticket JIRA à "en cours" 
+* Passer le statut du ticket JIRA à "en cours"
 * Réaliser le dev sur cette branche, tester en local.
-* Une fois le dev terminé, faire une merge request de la branche vers develop
+* Une fois le dev terminé, faire une Merge Request de la branche vers develop
 * Passer le ticket JIRA à "Test/review"
 * une autre personne va lire la MR et déployer en intégration pour valider la correction
 
-### Développement de hotfix urgent
+### Développement de hotfix
 Pour traiter un ticket JIRA urgent (incident en prod), suivre le process suivant :
 * Se mettre sur master
   ```  
   git pull
   ``` 
 * Tirer une branche avec le nom hotfix/MEGALIS-[ID-JIRA]-description
-* Mettre le ticket JIRA à "en cours"
+* Passer le statut du ticket JIRA à "en cours"
 * Réaliser le dev sur cette branche, tester en local.
 * Une fois le dev terminé, faire une merge request de la branche vers master ET develop
 * Passer le ticket JIRA à "Test/review"
@@ -183,11 +182,10 @@ Nommage des branches :
 * hotfix/MEGALIS-[ID-JIRA]-description
 
 Message de commit :
-* [FEAT] MEGALIS-[ID-JIRA] : description détailler du dev
-* [FIX] MEGALIS-[ID-JIRA]: description détaillé du fix
+* [FEAT] MEGALIS-[ID-JIRA] : description détaillée du développement
+* [FIX] MEGALIS-[ID-JIRA]: description détaillée du fix
 
-:warning: **ATTENTION** : chaque commit doit être tracable par le numéro du ticket JIRA. La description doit être claire et assez détaillé.
-Eviter les commentaires "oups", "fix" etc...
+:warning: **ATTENTION** : chaque commit doit être traçable par le numéro du ticket JIRA. La description doit être claire et détaillée (éviter les commentaires "oups", "fix", etc...).
 
 ### Présentation du CI
 
